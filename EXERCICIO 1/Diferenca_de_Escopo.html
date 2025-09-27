@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diferença de Escopo com let</title>
+</head>
+<body>
+    <h1>Exercício: Diferença de Escopo com <code>let</code></h1>
+    <p>Abra o console do navegador (pressione F12) para ver os valores exibidos.</p>
+
+    <script>
+        // Declaração da variável fora do bloco
+        let numero = 10;
+        console.log("Fora do bloco (antes do bloco):", numero);
+
+        {
+            // Declaração de uma nova variável com o mesmo nome dentro do bloco
+            let numero = 20;
+            console.log("Dentro do bloco:", numero);
+        }
+
+        // Após o bloco, a variável externa permanece inalterada
+        console.log("Fora do bloco (após o bloco):", numero);
+    </script>
+</body>
+</html>

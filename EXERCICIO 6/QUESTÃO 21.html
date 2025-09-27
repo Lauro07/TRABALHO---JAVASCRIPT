@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Controle de Fila de Atendimento</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.6; padding: 20px; }
+        .container { max-width: 800px; margin: auto; }
+        .bloco { border: 1px solid #ccc; padding: 15px; margin-bottom: 20px; border-radius: 5px; }
+        input[type="text"] { padding: 8px; width: 200px; }
+        button { padding: 8px 15px; cursor: pointer; }
+        ol, ul { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Controle de Fila de Atendimento</h1>
+
+    <div class="bloco">
+        <h2>Adicionar na Fila</h2>
+        <input type="text" id="nomePessoa" placeholder="Digite o nome da pessoa">
+        <button id="btnEntrar">Entrar na Fila</button>
+    </div>
+
+    <div class="bloco">
+         <button id="btnAtender">Atender Próxima Pessoa</button>
+    </div>
+
+    <div class="bloco">
+        <h2>Fila de Espera</h2>
+        <ol id="filaEspera"></ol>
+    </div>
+
+    <div class="bloco">
+        <h2>Histórico de Atendimento</h2>
+        <ul id="historicoAtendimento"></ul>
+    </div>
+</div>
+
+<script>
+    // Vetores para armazenar os dados
+    const filaEspera = [];
+    const historicoAtendimento = [];
+
+    // Formatador de data e hora
+    const formatadorHora = new Intl.DateTimeFormat('pt-BR', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+    });
+
+    // Referências aos elementos do HTML
+    const inputNome = document.getElementById('nomePessoa');
+    const btnEntrar = document.getElementById('btnEntrar');
+    const btnAtender = document.getElementById('btnAtender');
+    const listaFilaEspera = document.getElementById('filaEspera');
+    const listaHistorico = document.getElementById('historicoAtendimento');
+
+    // Função para atualizar a exibição das listas na tela
+    function atualizarDisplay() {
+        // 1. Limpa as listas atuais
+        listaFilaEspera.innerHTML = '';
+        listaHistorico.innerHTML = '';
+
+        // 2. Preenche a lista da Fila de Espera
+        filaEspera.forEach(pessoa => {
+            const item = document.createElement('li');
+            const horaEntrada = formatadorHora.format(pessoa.entrada);
+            item.textContent = `${pessoa.nome} - Chegou às: ${horaEntrada}`;
+            listaFilaEspera.appendChild(item);
+        });
+
+        // 3. Preenche a lista do Histórico de Atendimento
+        historicoAtendimento.forEach(reg => {
+            const item = document.createElement('li');
+            const horaEntrada = formatadorHora.format(reg.entrada);
+            const horaAtendimento = formatadorHora.format(reg.atendimento);
+            const tempoDeEspera = (reg.duracao / 1000).toFixed(1); // Converte para segundos
+
+            item.textContent = `Nome: ${reg.nome} | Entrada: ${horaEntrada} | Atendido: ${horaAtendimento} | Tempo de Espera: ${tempoDeEspera} segundos`;
+            listaHistorico.appendChild(item);
+        });
+    }
+
+    // Event Listener para o botão "Entrar na Fila"
+    btnEntrar.addEventListener('click', () => {
+        const nome = inputNome.value.trim();
+        if (nome === "") {
+            alert("Por favor, digite um nome.");
+            return;
+        }
+
+        const novaPessoa = {
+            nome: nome,
+            entrada: Date.now() // Armazena o timestamp em milissegundos
+        };
+
+        filaEspera.push(novaPessoa); // Adiciona no FINAL da fila
+        inputNome.value = ''; // Limpa o campo de texto
+        console.log("Fila atual:", filaEspera);
+        
+        atualizarDisplay();
+    });
+
+    // Event Listener para o botão "Atender Próxima Pessoa"
+    btnAtender.addEventListener('click', () => {
+        if (filaEspera.length === 0) {
+            alert("A fila está vazia!");
+            return;
+        }
+
+        const pessoaAtendida = filaEspera.shift(); // Remove do INÍCIO da fila
+
+        const registro = {
+            nome: pessoaAtendida.nome,
+            entrada: pessoaAtendida.entrada,
+            atendimento: Date.now(), // Timestamp do momento do atendimento
+            duracao: Date.now() - pessoaAtendida.entrada // Duração em milissegundos
+        };
+        
+        historicoAtendimento.push(registro);
+        console.log("Histórico atual:", historicoAtendimento);
+
+        atualizarDisplay();
+    });
+
+</script>
+
+</body>
+</html>

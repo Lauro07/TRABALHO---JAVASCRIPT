@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercícios com const</title>
+</head>
+<body>
+    <h1>Exercícios com const em JavaScript</h1>
+    <p>Abra o console do navegador (F12) para ver os resultados e erros.</p>
+
+    <script>
+        // Exercício a:
+        // Declare uma constante PI com valor 3.14159.
+        const PI = 3.14159;
+        console.log("Valor de PI:", PI);
+
+        // Tente atribuir outro valor a PI
+        try {
+            PI = 3.14; // Isso causará um erro em modo estrito (strict mode)
+        } catch (e) {
+            console.error("Erro ao tentar reatribuir PI:", e.message);
+        }
+
+        // Explicação:
+        // A constante PI foi declarada com 'const', o que significa que seu valor
+        // não pode ser reatribuído após a inicialização.
+        // Tentar fazer isso gera um TypeError em tempo de execução.
+        // Mesmo que o erro não apareça em todos os ambientes (dependendo do modo strict),
+        // é uma prática inválida e deve ser evitada.
+
+        // Exercício b:
+        // Declare uma constante SemanasDoAno sem atribuir valor.
+        // Isso causará um SyntaxError, pois 'const' exige inicialização na declaração.
+        // A linha abaixo está comentada para evitar que o script pare de executar.
+        // const SemanasDoAno;
+        // SemanasDoAno = 52;
+
+        // Em vez disso, vamos demonstrar o erro de forma segura:
+        console.log("Tentando declarar 'const SemanasDoAno;' sem valor gera SyntaxError.");
+        console.log("Por isso, essa linha foi comentada — o código não compila se estiver ativa.");
+
+        // Correto: declarar e inicializar ao mesmo tempo
+        const SemanasDoAno = 52;
+        console.log("Semanas do ano:", SemanasDoAno);
+    </script>
+</body>
+</html>

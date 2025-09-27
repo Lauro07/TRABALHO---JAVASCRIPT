@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercício Objeto Carro com Método</title>
+</head>
+<body>
+  <h1>Exercício: Objeto com Método</h1>
+  <p>Abra o console do navegador (F12) para ver o resultado.</p>
+
+  <script>
+    // Cria o objeto carro com método descricao()
+    let carro = {
+      marca: "Toyota",
+      modelo: "Corolla",
+      ano: 2020,
+
+      // Método que retorna uma string formatada
+      descricao: function() {
+        return "Marca: " + this.marca + ", Modelo: " + this.modelo + ", Ano: " + this.ano;
+      }
+    };
+
+    // Chama o método e mostra no console
+    console.log(carro.descricao());
+  </script>
+</body>
+</html>

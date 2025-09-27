@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercício Objeto Livro</title>
+</head>
+<body>
+  <h1>Exercício: Manipulação de Propriedades</h1>
+  <p>Abra o console do navegador (F12) para ver o resultado.</p>
+
+  <script>
+    // Cria o objeto livro com título e autor
+    let livro = {
+      titulo: "Dom Casmurro",
+      autor: "Machado de Assis"
+    };
+
+    // Adiciona dinamicamente a propriedade ano
+    livro.ano = 1899;
+
+    // Altera o título
+    livro.titulo = "Memórias Póstumas de Brás Cubas";
+
+    // Exclui a propriedade autor
+    delete livro.autor;
+
+    // Mostra o objeto atualizado no console
+    console.log(livro);
+  </script>
+</body>
+</html>

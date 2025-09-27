@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercício 20 - Interação com Formulários</title>
+</head>
+<body>
+    <h1>Exercício 20 - Refatorando com Formulários</h1>
+    <p>Use números separados por vírgula (ex: 1, 2, 3, 4, 5)</p>
+
+    <hr>
+
+    <h3>Dobrar Valores (map)</h3>
+    <form id="formDobrar">
+        <input type="text" id="inputDobrar" placeholder="Ex: 1, 2, 3, 4, 5">
+        <button type="submit">Dobrar</button>
+    </form>
+    <p><b>Resultado:</b> <span id="resultadoDobrar"></span></p>
+
+    <hr>
+
+    <h3>Filtrar Números Pares (filter)</h3>
+    <form id="formFiltrar">
+        <input type="text" id="inputFiltrar" placeholder="Ex: 10, 15, 20, 25, 30">
+        <button type="submit">Filtrar Pares</button>
+    </form>
+    <p><b>Resultado:</b> <span id="resultadoFiltrar"></span></p>
+
+    <hr>
+
+    <h3>Ordenar Números (sort)</h3>
+    <form id="formOrdenar">
+        <input type="text" id="inputOrdenar" placeholder="Ex: 5, 1, 9, 3, 7">
+        <button type="submit">Ordenar</button>
+    </form>
+    <p><b>Resultado:</b> <span id="resultadoOrdenar"></span></p>
+
+    <hr>
+
+    <h3>Encadear Métodos (filter e map)</h3>
+    <form id="formEncadear">
+        <input type="text" id="inputEncadear" placeholder="Ex: 2, 5, 8, 11, 14">
+        <button type="submit">Filtrar > 5 e Dobrar</button>
+    </form>
+    <p><b>Resultado:</b> <span id="resultadoEncadear"></span></p>
+
+    <script>
+        // Função auxiliar para processar a entrada do usuário e tratar erros
+        function processarInput(inputId, resultadoId, operacao) {
+            const input = document.getElementById(inputId).value;
+            const resultadoSpan = document.getElementById(resultadoId);
+
+            // Se o campo estiver vazio, limpa o resultado
+            if (input.trim() === '') {
+                resultadoSpan.textContent = '';
+                return;
+            }
+            
+            // Converte a string de entrada para um array de números válidos
+            const numeros = input.split(',')
+                                 .map(n => n.trim()) // Remove espaços
+                                 .filter(n => n !== '') // Remove entradas vazias (ex: 1,,2)
+                                 .map(n => parseInt(n)) // Converte para número
+                                 .filter(n => !isNaN(n)); // Remove 'NaN' (ex: "texto")
+
+            // Verifica se restou algum número válido
+            if (numeros.length === 0) {
+                resultadoSpan.textContent = "Nenhum número válido inserido.";
+                return;
+            }
+
+            // Executa a operação específica e exibe o resultado
+            const resultado = operacao(numeros);
+            resultadoSpan.textContent = resultado.join(', ');
+        }
+
+        // Adiciona os Event Listeners para cada formulário
+        document.getElementById('formDobrar').addEventListener('submit', function(event) {
+            event.preventDefault();
+            processarInput('inputDobrar', 'resultadoDobrar', (nums) => nums.map(n => n * 2));
+        });
+
+        document.getElementById('formFiltrar').addEventListener('submit', function(event) {
+            event.preventDefault();
+            processarInput('inputFiltrar', 'resultadoFiltrar', (nums) => nums.filter(n => n % 2 === 0));
+        });
+
+        document.getElementById('formOrdenar').addEventListener('submit', function(event) {
+            event.preventDefault();
+            processarInput('inputOrdenar', 'resultadoOrdenar', (nums) => [...nums].sort((a, b) => a - b));
+        });
+
+        document.getElementById('formEncadear').addEventListener('submit', function(event) {
+            event.preventDefault();
+            processarInput('inputEncadear', 'resultadoEncadear', (nums) => nums.filter(n => n > 5).map(n => n * 2));
+        });
+    </script>
+</body>
+</html>

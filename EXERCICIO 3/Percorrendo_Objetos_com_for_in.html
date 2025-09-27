@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Percorrendo Objetos com for...in</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            line-height: 1.6;
+        }
+        h1 {
+            color: #2c3e50;
+        }
+        #resultado {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-left: 4px solid #3498db;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Percorrendo Objetos com for...in</h1>
+    <p>Dados da pessoa listados abaixo:</p>
+
+    <div id="resultado"></div>
+
+    <script>
+        // Criação do objeto pessoa
+        const pessoa = {
+            nome: "Ana Silva",
+            idade: 28,
+            cidade: "São Paulo"
+        };
+
+        // Variável para armazenar o HTML a ser exibido
+        let info = "<h2>Informações da Pessoa:</h2><ul>";
+
+        // Percorrendo o objeto com for...in
+        for (let propriedade in pessoa) {
+            // Exibe no console (opcional)
+            console.log(propriedade + ": " + pessoa[propriedade]);
+            
+            // Adiciona ao HTML
+            info += `<li><strong>${propriedade}:</strong> ${pessoa[propriedade]}</li>`;
+        }
+
+        info += "</ul>";
+
+        // Insere o resultado na página
+        document.getElementById("resultado").innerHTML = info;
+    </script>
+
+</body>
+</html>
